@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programmes d'Entraînement</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, sans-serif;
+background: linear-gradient(135deg, #0f0f11 0%, #1b1f2e 40%, #6c2bff 100%);
+
+
+            min-height: 100vh;
+            padding: 20px;
+            color: #1d1d1f;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+
+        .program-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            padding: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        .tab {
+            flex: 1;
+            padding: 14px 10px;
+            background: transparent;
+            border: none;
+            border-radius: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: center;
+            letter-spacing: -0.2px;
+        }
+
+        .tab.active {
+            background: rgba(255, 255, 255, 0.95);
+            color: #1d1d1f;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+            transform: scale(1.02);
+        }
+
+        .program-content {
+            display: none;
+        }
+
+        .program-content.active {
+            display: block;
+            animation: fadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .exercise-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .exercise-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.25);
+        }
+
+        .exercise-card:active {
+            transform: scale(0.98);
+        }
+
+        .exercise-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+          .exercise-icon img {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        .exercise-title {
+            flex: 1;
+        }
+
+        .exercise-name {
+            font-size: 19px;
+            font-weight: 600;
+            color: #1d1d1f;
+            margin-bottom: 6px;
+            letter-spacing: -0.3px;
+        }
+
+        .exercise-muscle {
+            font-size: 14px;
+            color: #6e6e73;
+            font-weight: 500;
+        }
+
+        .exercise-details {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .detail-badge {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 10px 18px;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #1d1d1f;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .detail-label {
+            font-size: 10px;
+            color: #86868b;
+            display: block;
+            margin-bottom: 3px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 16px;
+            }
+
+            h1 {
+                font-size: 28px;
+                margin-bottom: 24px;
+            }
+
+            .exercise-card {
+                padding: 20px;
+            }
+
+            .exercise-icon {
+                width: 56px;
+                height: 56px;
+                font-size: 28px;
+            }
+
+            .exercise-name {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>PROGRAMMES ENTRAÎNEMENT</h1>
+        
+        <div class="program-tabs">
+            <button class="tab active" onclick="showProgram('A')">Programme A</button>
+            <button class="tab" onclick="showProgram('B')">Programme B</button>
+            <button class="tab" onclick="showProgram('C')">Programme C</button>
+        </div>
+
+        <div id="programA" class="program-content active">
+            <div class="exercise-card">
+                <div class="exercise-header">
+                <div class="exercise-icon">
+    <img src="https://www.docteur-fitness.com/wp-content/uploads/2022/08/presse-a-cuisses-inclinee.gif" alt="Presse à cuisses">
+</div>
+                    <div class="exercise-title">
+                        <div class="exercise-name">Presse à cuisses</div>
+                        <div class="exercise-muscle">Quadriceps / Fessiers</div>
+                    </div>
+                </div>
+                <div class="exercise-details">
+                    <div class="detail-badge">
+                        <span class="detail-label">SÉRIES × REPS</span>
+                        4 × 8–12
+                    </div>
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <div class="exercise-header">
+                    <div class="exercise-icon">
+    <img src="https://www.docteur-fitness.com/wp-content/uploads/2019/08/developpe-couche.gif" alt="Presse à cuisses">
+</div>
+                    <div class="exercise-title">
+                        <div class="exercise-name">Développé couché</div>
+                        <div class="exercise-muscle">Pectoraux</div>
+                    </div>
+                </div>
+                <div class="exercise-details">
+                    <div class="detail-badge">
+                        <span class="detail-label">SÉRIES × REPS</span>
+                        4 × 6–10
+                    </div>
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <div class="exercise-header">
+          <div class="exercise-icon">
+    <img src="https://www.docteur-fitness.com/wp-content/uploads/2022/02/tirage-horizontal-poulie.gif" alt="Presse à cuisses">
+</div>
+                    <div class="exercise-title">
+                        <div class="exercise-name">Tirage horizontal poulie</div>
+                        <div class="exercise-muscle">Dos (milieu)</div>
+                    </div>
+                </div>
+                <div class="exercise-details">
+                    <div class="detail-badge">
+                        <span class="detail-label">SÉRIES × REPS</span>
+                        3 × 8–12
+                    </div>
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <div class="exercise-header">
+               <div class="exercise-icon">
+    <img src="https://www.docteur-fitness.com/wp-content/uploads/2000/08/elevations-laterales-exercice-musculation.gif" alt="Presse à cuisses">
+</div>
+                    <div class="exercise-title">
+                        <div class="exercise-name">Élévations latérales</div>
+                        <div class="exercise-muscle">Épaules (deltoïde latéral)</div>
+                    </div>
+                </div>
+                <div class="exercise-details">
+                    <div class="detail-badge">
+                        <span class="detail-label">SÉRIES × REPS</span>
+                        3 × 12–15
+                    </div>
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <div class="exercise-header">
+                   <div class="exercise-icon">
+    <img src="https://www.docteur-fitness.com/wp-content/uploads/2021/10/curl-haltere-incline.gif" alt="Presse à cuisses">
+</div>
+                    <div class="exercise-title">
+                        <div class="exercise-name">Curl biceps</div>
+                        <div class="exercise-muscle">Biceps</div>
+                    </div>
+                </div>
+                <div class="exercise-details">
+                    <div class="detail-badge">
+                        <span class="detail-label">SÉRIES × REPS</span>
+                        2 × 10–15
+                    </div>
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <div class="exercise-header">
+                    <div class="exercise-icon">
+    <img src="https://www.docteur-fitness.com/wp-content/uploads/2022/04/extension-triceps-poulie-haute.gif" alt="Presse à cuisses">
+</div>
+                    <div class="exercise-title">
+                        <div class="exercise-name">Extension triceps poulie</div>
+                        <div class="exercise-muscle">Triceps</div>
+                    </div>
+                </div>
+                <div class="exercise-details">
+                    <div class="detail-badge">
+                        <span class="detail-label">SÉRIES × REPS</span>
+                        2 × 10–15
+                    </div>
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <div class="exercise-header">
+                    <div class="exercise-icon">
+    <img src="https://muscu-street-et-crossfit.fr/wp-content/uploads/2022/07/Muscles-Planche.001-1.jpeg" alt="Presse à cuisses">
+</div>
+                    <div class="exercise-title">
+                        <div class="exercise-name">Gainage / chaise</div>
+                        <div class="exercise-muscle">Abdos / Core</div>
+                    </div>
+                </div>
+                <div class="exercise-details">
+                    <div class="detail-badge">
+                        <span class="detail-label">DURÉE</span>
+                        1 × 45–60 sec
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="programB" class="program-content">
+            <div class="exercise-card">
+                <div class="exercise-header">
+                    <div class="exercise-icon">
+    <img src="https://www.docteur-fitness.com/wp-content/uploads/2022/04/squat-smith-machine-exercice-musculation.gif" alt="Presse à cuisses">
+</div>
+                    <div class="exercise-title">
+                        <div class="exercise-name">Squat guidé / presse</div>
+                        <div class="exercise-muscle">Quadriceps / Fessiers</div>
+                    </div>
+                </div>
+                <div class="exercise-details">
+                    <div class="detail-badge">
+                        <span class="detail-label">SÉRIES × REPS</span>
+                        4 × 8–12
+                    </div>
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <div class="exercise-header">
+                   <div class="exercise-icon">
+    <img src="https://www.docteur-fitness.com/wp-content/uploads/2021/11/tirage-vertical-poitrine.gif" alt="Presse à cuisses">
+</div>
+                    <div class="exercise-title">
+                        <div class="exercise-name">Tirage vertical</div>
+                        <div class="exercise-muscle">Dos (grand dorsal)</div>
+                    </div>
+                </div>
+                <div class="exercise-details">
+                    <div class="detail-badge">
+                        <span class="detail-label">SÉRIES × REPS</span>
+                        4 × 8–12
+                    </div>
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <div class="exercise-header">
+                     <div class="exercise-icon">
+    <img src="https://www.docteur-fitness.com/wp-content/uploads/2021/10/developpe-incline-barre.gif" alt="Presse à cuisses">
+</div>
+                    <div class="exercise-title">
+                        <div class="exercise-name">Développé incliné</div>
+                        <div class="exercise-muscle">Pectoraux haut / Épaules avant</div>
+                    </div>
+                </div>
+                <div class="exercise-details">
+                    <div class="detail-badge">
+                        <span class="detail-label">SÉRIES × REPS</span>
+                        3 × 8–12
+                    </div>
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <div class="exercise-header">
+                     <div class="exercise-icon">
+    <img src="https://fitnessprogramer.com/wp-content/uploads/2021/08/Seated-Leg-Curl.gif" alt="Presse à cuisses">
+</div>
+                    <div class="exercise-title">
+                        <div class="exercise-name">Leg curl</div>
+                        <div class="exercise-muscle">Ischios</div>
+                    </div>
+                </div>
+                <div class="exercise-details">
+                    <div class="detail-badge">
+                        <span class="detail-label">SÉRIES × REPS</span>
+                        3 × 12–15
+                    </div>
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <div class="exercise-header">
+                     <div class="exercise-icon">
+    <img src="https://www.docteur-fitness.com/wp-content/uploads/2022/01/face-pull-poulie-haute.gif" alt="Presse à cuisses">
+</div>
+                    <div class="exercise-title">
+                        <div class="exercise-name">Oiseau machine</div>
+                        <div class="exercise-muscle">Arrière épaules</div>
+                    </div>
+                </div>
+                <div class="exercise-details">
+                    <div class="detail-badge">
+                        <span class="detail-label">SÉRIES × REPS</span>
+                        3 × 12–15
+                    </div>
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <div class="exercise-header">
+                     <div class="exercise-icon">
+    <img src="https://gifdb.com/images/high/tuck-crunches-jase-stuart-exercise-f6w2evz2yx0144my.gif" alt="Presse à cuisses">
+</div>
+                    <div class="exercise-title">
+                        <div class="exercise-name">Abdos</div>
+                        <div class="exercise-muscle">Abdominaux</div>
+                    </div>
+                </div>
+                <div class="exercise-details">
+                    <div class="detail-badge">
+                        <span class="detail-label">SÉRIES × REPS</span>
+                        2 × 10–20
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="programC" class="program-content">
+            <div class="exercise-card">
+                <div class="exercise-header">
+                     <div class="exercise-icon">
+    <img src="https://www.docteur-fitness.com/wp-content/uploads/2022/05/souleve-de-terre-avec-deficit.gif" alt="Presse à cuisses">
+</div>
+                    <div class="exercise-title">
+                        <div class="exercise-name">SDT jambes tendues</div>
+                        <div class="exercise-muscle">Ischios / Fessiers / Bas du dos</div>
+                    </div>
+                </div>
+                <div class="exercise-details">
+                    <div class="detail-badge">
+                        <span class="detail-label">SÉRIES × REPS</span>
+                        3 × 8–12
+                    </div>
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <div class="exercise-header">
+                   <div class="exercise-icon">
+    <img src="https://www.muscle-masse.fr/wp-content/uploads/2023/09/developpe-arnold-exercice-musculation.gif" alt="Presse à cuisses">
+</div>
+                    <div class="exercise-title">
+                        <div class="exercise-name">Développé militaire</div>
+                        <div class="exercise-muscle">Épaules (deltoïde avant)</div>
+                    </div>
+                </div>
+                <div class="exercise-details">
+                    <div class="detail-badge">
+                        <span class="detail-label">SÉRIES × REPS</span>
+                        4 × 6–10
+                    </div>
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <div class="exercise-header">
+                    <div class="exercise-icon">
+    <img src="https://www.docteur-fitness.com/wp-content/uploads/2022/01/rowing-assis-machine-hammer-strenght.gif" alt="Presse à cuisses">
+</div>
+                    <div class="exercise-title">
+                        <div class="exercise-name">Rowing machine</div>
+                        <div class="exercise-muscle">Dos (épaisseur)</div>
+                    </div>
+                </div>
+                <div class="exercise-details">
+                    <div class="detail-badge">
+                        <span class="detail-label">SÉRIES × REPS</span>
+                        3 × 8–12
+                    </div>
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <div class="exercise-header">
+                    <div class="exercise-icon">
+    <img src="https://www.docteur-fitness.com/wp-content/uploads/2000/06/ecarte-poulie-vis-a-vis-exercice-musculation-pectoraux.gif" alt="Presse à cuisses">
+</div>
+                    <div class="exercise-title">
+                        <div class="exercise-name">Pec fly / écartés</div>
+                        <div class="exercise-muscle">Pectoraux</div>
+                    </div>
+                </div>
+                <div class="exercise-details">
+                    <div class="detail-badge">
+                        <span class="detail-label">SÉRIES × REPS</span>
+                        3 × 12–15
+                    </div>
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <div class="exercise-header">
+                    <div class="exercise-icon">
+    <img src="https://www.docteur-fitness.com/wp-content/uploads/2021/10/curl-biceps-poulie-basse.gif" alt="Presse à cuisses">
+</div>
+                    <div class="exercise-title">
+                        <div class="exercise-name">Curl biceps</div>
+                        <div class="exercise-muscle">Biceps</div>
+                    </div>
+                </div>
+                <div class="exercise-details">
+                    <div class="detail-badge">
+                        <span class="detail-label">SÉRIES × REPS</span>
+                        2 × 10–15
+                    </div>
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <div class="exercise-header">
+                    <div class="exercise-icon">
+    <img src="https://www.docteur-fitness.com/wp-content/uploads/2022/04/dips-assiste-machine.gif" alt="Presse à cuisses">
+</div>
+                    <div class="exercise-title">
+                        <div class="exercise-name">Triceps dips assistés / poulie</div>
+                        <div class="exercise-muscle">Triceps</div>
+                    </div>
+                </div>
+                <div class="exercise-details">
+                    <div class="detail-badge">
+                        <span class="detail-label">SÉRIES × REPS</span>
+                        2 × 10–15
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showProgram(program) {
+            // Hide all programs
+            document.querySelectorAll('.program-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected program
+            document.getElementById('program' + program).classList.add('active');
+            
+            // Activate clicked tab
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
